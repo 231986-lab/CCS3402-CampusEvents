@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Campus Events • API console</title>
+<style>
+body{max-width:840px;margin:5vh auto;padding:0 16px;background:#f2f5f8;color:#183349;font:16px/1.5 system-ui}
+section,pre{background:white;padding:18px;border-radius:12px;margin:15px 0}input,button,select,textarea{padding:10px;margin:4px 0;border-radius:6px;border:1px solid #bdcbd2;font:inherit;max-width:100%}button{background:#11665d;color:white;cursor:pointer}textarea,pre{font:15px/1.5 monospace;white-space:pre-wrap;overflow-wrap:anywhere}textarea{width:100%;box-sizing:border-box}small{color:#446676}
+</style>
+<small>CCS3402 / BACKEND INTEGRATION</small>
+<h1>Campus Events</h1>
+<section><strong id="who">Connecting…</strong><br>
+<input id="user" placeholder="Username" autocomplete="username">
+<input id="pass" type="password" placeholder="Password" autocomplete="current-password">
+<button onclick="auth('login')">Sign in</button>
+<button onclick="auth('signup')">Create student</button>
+<button onclick="send('logout','POST',{})">Sign out</button></section>
+<section>
+<select id="resource" onchange="example()"><option>clubs</option><option>venues</option><option>events</option><option>registrations</option><option>summary</option></select>
+<input id="key" type="number" min="1" placeholder="Record ID">
+<input id="query" placeholder="Search list">
+<textarea id="payload" rows="6" aria-label="JSON body"></textarea>
+<button onclick="run('GET')">Read</button>
+<button onclick="run('POST')">Create</button>
+<button onclick="run('PATCH')">Update</button>
+<button onclick="run('DELETE')">Delete</button>
+<p>Leave ID empty to list or create. Enter an ID to read, edit or delete one record. Only send changed fields for updates.</p></section>
+<pre id="output" aria-live="polite"></pre>
+<script>
+const el=id=>document.getElementById(id);
+let csrf;
+function example(){
+ const data={clubs:{name:'Computing Club'},venues:{name:'Lab A'},events:{title:'Coding night',club:1,venue:1,capacity:20,starts:new Date(Date.now()+604800000).toISOString()},registrations:{event:1,note:'First visit'},summary:{}};
+ el('payload').value=JSON.stringify(data[el('resource').value],null,2);
+ el('key').value=el('query').value='';
+}
+async function send(path,method,body,search=''){
+ try{
+ const res=await fetch('/api/'+path+'/'+search,{method,headers:{'Content-Type':'application/json','X-CSRFToken':csrf||''},body:JSON.stringify(body)});
+ const data=res.status===204?'Deleted':res.headers.get('Content-Type').includes('json')?await res.json():'Reload and sign in again.';
+ if(data.csrf){csrf=data.csrf;delete data.csrf;el('who').textContent=data.username?data.username+' / '+data.role:'Signed out'}
+ el('output').textContent=res.status+'\n'+JSON.stringify(data,null,2);
+ }catch(e){el('output').textContent=e.message}
+}
+function auth(action){
+ const username=el('user').value,password=el('pass').value;
+ el('pass').value='';
+ send(action,'POST',action==='login'?{username,password}:{username,password1:password,password2:password});
+}
+function run(method){
+ const id=el('key').value, resource=el('resource').value;
+ if(['DELETE','PATCH'].includes(method)&&!id)return alert('Enter the record ID.');
+ if(method==='DELETE'&&!confirm('Delete this record?'))return;
+ try{send(resource+(id&&method!=='POST'?'/'+id:''),method,['POST','PATCH'].includes(method)?JSON.parse(el('payload').value):undefined,method==='GET'&&!id?'?search='+encodeURIComponent(el('query').value):'')}
+ catch(e){el('output').textContent=e.message}
+}
+example();send('session','GET');
+</script></html>
