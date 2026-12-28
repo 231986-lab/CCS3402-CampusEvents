@@ -1,0 +1,9 @@
+Event 1: Python Workshop | 1 seat(s)
+Event 2: Campus Photo Walk | 20 seat(s)
+Event 3: Database Clinic | 12 seat(s)
+Event 1: Python Workshop | 1 seat(s)
+Event 2: Campus Photo Walk | 20 seat(s)
+Event 3: Database Clinic | 12 seat(s)
+PASS: two student sessions and three seeded events after two seed runs
+PASS: last seat booked, second student denied, private record hidden
+PASS: edit, cancel, rebook, summary and cleanup
