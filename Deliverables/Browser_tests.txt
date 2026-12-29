@@ -1,0 +1,17 @@
+PASS: organizer created venue, created event with tag, filtered and edited capacity
+PASS: student registered, cancelled, restored and deleted own booking
+PASS: organizer verified report view and removed event and venue
+[29/Dec/2026 13:25:25] "POST /api/login/ HTTP/1.1" 200 113
+[29/Dec/2026 13:25:31] "POST /api/venues/ HTTP/1.1" 201 69
+[29/Dec/2026 13:25:37] "POST /api/events/ HTTP/1.1" 201 233
+[29/Dec/2026 13:25:43] "PATCH /api/events/7/ HTTP/1.1" 200 244
+[29/Dec/2026 13:25:45] "POST /api/logout/ HTTP/1.1" 200 103
+[29/Dec/2026 13:25:45] "POST /api/login/ HTTP/1.1" 200 113
+[29/Dec/2026 13:25:50] "POST /api/registrations/ HTTP/1.1" 201 121
+[29/Dec/2026 13:25:54] "PATCH /api/registrations/22/ HTTP/1.1" 200 121
+[29/Dec/2026 13:25:56] "PATCH /api/registrations/22/ HTTP/1.1" 200 121
+[29/Dec/2026 13:25:57] "DELETE /api/registrations/22/ HTTP/1.1" 204 0
+[29/Dec/2026 13:25:59] "POST /api/logout/ HTTP/1.1" 200 103
+[29/Dec/2026 13:26:00] "POST /api/login/ HTTP/1.1" 200 113
+[29/Dec/2026 13:26:04] "DELETE /api/events/7/ HTTP/1.1" 204 0
+[29/Dec/2026 13:26:09] "DELETE /api/venues/6/ HTTP/1.1" 204 0

@@ -1,0 +1,59 @@
+Creating test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+Found 24 test(s).
+Operations to perform:
+  Synchronize unmigrated apps: messages, rest_framework, staticfiles
+  Apply all migrations: admin, auth, contenttypes, events, sessions
+Synchronizing apps without migrations:
+  Creating tables...
+    Running deferred SQL...
+Running migrations:
+  Applying contenttypes.0001_initial... OK
+  Applying contenttypes.0002_remove_content_type_name... OK
+  Applying auth.0001_initial... OK
+  Applying auth.0002_alter_permission_name_max_length... OK
+  Applying auth.0003_alter_user_email_max_length... OK
+  Applying auth.0004_alter_user_username_opts... OK
+  Applying auth.0005_alter_user_last_login_null... OK
+  Applying auth.0006_require_contenttypes_0002... OK
+  Applying auth.0007_alter_validators_add_error_messages... OK
+  Applying auth.0008_alter_user_username_max_length... OK
+  Applying auth.0009_alter_user_last_name_max_length... OK
+  Applying auth.0010_alter_group_name_max_length... OK
+  Applying auth.0011_update_proxy_permissions... OK
+  Applying auth.0012_alter_user_first_name_max_length... OK
+  Applying events.0001_initial... OK
+  Applying admin.0001_initial... OK
+  Applying admin.0002_logentry_remove_auto_add... OK
+  Applying admin.0003_logentry_add_action_flag_choices... OK
+  Applying sessions.0001_initial...test_01_anonymous (events.tests.Integration.test_01_anonymous) ... ok
+test_02_bad_password (events.tests.Integration.test_02_bad_password) ... ok
+test_03_session (events.tests.Integration.test_03_session) ... ok
+test_04_signup (events.tests.Integration.test_04_signup) ... ok
+test_05_csrf (events.tests.Integration.test_05_csrf) ... ok
+test_06_owner (events.tests.Integration.test_06_owner) ... ok
+test_07_forged_user (events.tests.Integration.test_07_forged_user) ... ok
+test_08_role (events.tests.Integration.test_08_role) ... ok
+test_09_duplicate (events.tests.Integration.test_09_duplicate) ... ok
+test_10_last_place (events.tests.Integration.test_10_last_place) ... ok
+test_11_reopen (events.tests.Integration.test_11_reopen) ... ok
+test_12_booking_crud (events.tests.Integration.test_12_booking_crud) ... ok
+test_13_venue_crud (events.tests.Integration.test_13_venue_crud) ... ok
+test_14_category_crud (events.tests.Integration.test_14_category_crud) ... ok
+test_15_tag_crud (events.tests.Integration.test_15_tag_crud) ... ok
+test_16_event_crud (events.tests.Integration.test_16_event_crud) ... ok
+test_17_overlap (events.tests.Integration.test_17_overlap) ... ok
+test_18_limits (events.tests.Integration.test_18_limits) ... ok
+test_19_protected (events.tests.Integration.test_19_protected) ... ok
+test_20_search (events.tests.Integration.test_20_search) ... ok
+test_21_attendance (events.tests.Integration.test_21_attendance) ... ok
+test_22_closed (events.tests.Integration.test_22_closed) ... ok
+test_23_fetch (events.tests.Integration.test_23_fetch) ... ok
+test_24_invalid_end (events.tests.Integration.test_24_invalid_end) ... ok
+
+----------------------------------------------------------------------
+Ran 24 tests in 1.381s
+
+OK
+Destroying test database for alias 'default' ('file:memorydb_default?mode=memory&cache=shared')...
+ OK
+System check identified no issues (0 silenced).
