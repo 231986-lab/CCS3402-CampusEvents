@@ -1,0 +1,13 @@
+digraph ERD {
+  rankdir=LR; node [shape=record, fontname="Helvetica", fontsize=10]; edge [fontname="Helvetica", fontsize=9, dir=none];
+  User [label="{User|PK id\lusername (UQ)\lemail (UQ)\lpassword (hash)\lrole\l}"];
+  Category [label="{Category|PK id\lname (UQ)\ldescription\l}"];
+  Venue [label="{Venue|PK id\lname (UQ)\llocation\lcapacity\l}"];
+  Event [label="{Event|PK id\ltitle\ldescription\lFK category_id\lFK venue_id\lFK organizer_id\lstart_time\lend_time\lcapacity\l}"];
+  Registration [label="{Registration|PK id\lFK user_id\lFK event_id\lstatus\lregistered_at\lUQ(user_id, event_id)\l}"];
+  Tag [label="{Tag|PK id\lname (UQ)\l}"];
+  EventTag [label="{Event_Tags|PK id\lFK event_id\lFK tag_id\l}"];
+  Category -> Event [label="1 : N"]; Venue -> Event [label="1 : N"]; User -> Event [label="organizes 1 : N"];
+  User -> Registration [label="1 : N"]; Event -> Registration [label="1 : N"];
+  Event -> EventTag [label="1 : N"]; Tag -> EventTag [label="1 : N"];
+}
